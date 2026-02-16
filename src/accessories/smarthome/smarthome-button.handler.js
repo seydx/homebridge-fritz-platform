@@ -21,6 +21,7 @@ class Handler {
     this.accessories = accessories;
     this.polling = polling;
     this.fritzbox = meshMaster.fritzbox;
+    this.BatteryService = this.api.hap.Service.Battery || this.api.hap.Service.BatteryService;
 
     this.configured = true;
 
@@ -37,7 +38,7 @@ class Handler {
     if (!this.configured) {
       logger.debug(
         'Handler not configured yet. Skipping GET event.',
-        `${accessory.displayName} (${accessory.context.config.subtype})`
+        `${accessory.displayName} (${accessory.context.config.subtype})`,
       );
       return;
     }
@@ -98,7 +99,7 @@ class Handler {
               } else {
                 logger.warn(
                   'Can not find button data - "accType" and/or options correct?',
-                  `${accessory.displayName} (${subtype})`
+                  `${accessory.displayName} (${subtype})`,
                 );
               }
 
@@ -108,28 +109,28 @@ class Handler {
                   let lowBattery = device.battery.low || 0;
 
                   accessory
-                    .getService(this.api.hap.Service.BatteryService)
+                    .getService(this.BatteryService)
                     .getCharacteristic(this.api.hap.Characteristic.BatteryLevel)
                     .updateValue(batteryLevel);
 
                   accessory
-                    .getService(this.api.hap.Service.BatteryService)
+                    .getService(this.BatteryService)
                     .getCharacteristic(this.api.hap.Characteristic.StatusLowBattery)
                     .updateValue(lowBattery);
                 } else {
                   logger.warn(
                     'Can not find battery data - "accType" and/or options correct?',
-                    `${accessory.displayName} (${subtype})`
+                    `${accessory.displayName} (${subtype})`,
                   );
                 }
               }
             } else {
-              logger.warn('Device offline!', `${accessory.displayName} (${subtype})`);
+              logger.warnDeviceOffline(`${accessory.displayName} (${subtype})`);
             }
           } else {
             logger.warn(
               `Can not find device with AIN: ${accessory.context.config.ain}`,
-              `${accessory.displayName} (${subtype})`
+              `${accessory.displayName} (${subtype})`,
             );
           }
         } catch (err) {
@@ -159,7 +160,7 @@ class Handler {
                       accessory
                         .getServiceById(
                           this.api.hap.Service.StatelessProgrammableSwitch,
-                          `${accessory.context.config.subtype}-1`
+                          `${accessory.context.config.subtype}-1`,
                         )
                         .getCharacteristic(this.api.hap.Characteristic.ProgrammableSwitchEvent)
                         .updateValue(0);
@@ -181,7 +182,7 @@ class Handler {
                       accessory
                         .getServiceById(
                           this.api.hap.Service.StatelessProgrammableSwitch,
-                          `${accessory.context.config.subtype}-2`
+                          `${accessory.context.config.subtype}-2`,
                         )
                         .getCharacteristic(this.api.hap.Characteristic.ProgrammableSwitchEvent)
                         .updateValue(0);
@@ -204,7 +205,7 @@ class Handler {
                       accessory
                         .getServiceById(
                           this.api.hap.Service.StatelessProgrammableSwitch,
-                          `${accessory.context.config.subtype}-3`
+                          `${accessory.context.config.subtype}-3`,
                         )
                         .getCharacteristic(this.api.hap.Characteristic.ProgrammableSwitchEvent)
                         .updateValue(0);
@@ -227,7 +228,7 @@ class Handler {
                       accessory
                         .getServiceById(
                           this.api.hap.Service.StatelessProgrammableSwitch,
-                          `${accessory.context.config.subtype}-4`
+                          `${accessory.context.config.subtype}-4`,
                         )
                         .getCharacteristic(this.api.hap.Characteristic.ProgrammableSwitchEvent)
                         .updateValue(0);
@@ -240,7 +241,7 @@ class Handler {
               } else {
                 logger.warn(
                   'Can not find button data - "accType" and/or options correct?',
-                  `${accessory.displayName} (${subtype})`
+                  `${accessory.displayName} (${subtype})`,
                 );
               }
 
@@ -250,28 +251,28 @@ class Handler {
                   let lowBattery = device.battery.low || 0;
 
                   accessory
-                    .getService(this.api.hap.Service.BatteryService)
+                    .getService(this.BatteryService)
                     .getCharacteristic(this.api.hap.Characteristic.BatteryLevel)
                     .updateValue(batteryLevel);
 
                   accessory
-                    .getService(this.api.hap.Service.BatteryService)
+                    .getService(this.BatteryService)
                     .getCharacteristic(this.api.hap.Characteristic.StatusLowBattery)
                     .updateValue(lowBattery);
                 } else {
                   logger.warn(
                     'Can not find battery data - "accType" and/or options correct?',
-                    `${accessory.displayName} (${subtype})`
+                    `${accessory.displayName} (${subtype})`,
                   );
                 }
               }
             } else {
-              logger.warn('Device offline!', `${accessory.displayName} (${subtype})`);
+              logger.warnDeviceOffline(`${accessory.displayName} (${subtype})`);
             }
           } else {
             logger.warn(
               `Can not find device with AIN: ${accessory.context.config.ain}`,
-              `${accessory.displayName} (${subtype})`
+              `${accessory.displayName} (${subtype})`,
             );
           }
         } catch (err) {
@@ -282,7 +283,7 @@ class Handler {
       default:
         logger.warn(
           `Can not handle GET event. Not supported buttons (${buttons})`,
-          `${accessory.displayName} (${subtype})`
+          `${accessory.displayName} (${subtype})`,
         );
         break;
     }
@@ -297,7 +298,7 @@ class Handler {
       //logger.debug(this.smarthomeList, 'Smarthome');
 
       const accessories = this.accessories.filter(
-        (accessory) => accessory && accessory.context && accessory.context.config.subtype === 'smarthome-button'
+        (accessory) => accessory && accessory.context && accessory.context.config.subtype === 'smarthome-button',
       );
 
       for (const accessory of accessories) {

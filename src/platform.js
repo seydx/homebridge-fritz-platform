@@ -41,7 +41,7 @@ const { WolAccessory, WolSetup } = require('./accessories/wol/wol');
 const CustomTypes = require('./types/custom.types');
 const EveTypes = require('./types/eve.types');
 
-const PLUGIN_NAME = 'homebridge-fritz-platform';
+const PLUGIN_NAME = 'homebridge-fritz-platform-community';
 const PLATFORM_NAME = 'FritzPlatform';
 
 var Accessory, HistoryService;
@@ -213,9 +213,9 @@ FritzPlatform.prototype = {
         else if (device.subtype === 'smarthome-window-switch')
           new SHWindowSwitchAccessory(this.api, accessory, this.accessories, this.meshMaster);
         else if (device.subtype === 'smarthome-lightbulb')
-            new SHLightbulbAccessory(this.api, accessory, this.accessories, this.meshMaster);
+          new SHLightbulbAccessory(this.api, accessory, this.accessories, this.meshMaster);
         else if (device.subtype === 'smarthome-smoke')
-            new SHSmokeAccessory(this.api, accessory, this.accessories, this.meshMaster, HistoryService);
+          new SHSmokeAccessory(this.api, accessory, this.accessories, this.meshMaster, HistoryService);
         else if (device.subtype === 'smarthome-switch-lightbulb' && device.energy)
           new SHOutletLightbulbAccessory(this.api, accessory, this.accessories, this.meshMaster, HistoryService);
         else if (device.subtype === 'smarthome-switch-lightbulb' && !device.energy)
@@ -254,7 +254,7 @@ FritzPlatform.prototype = {
     this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
 
     this.accessories = this.accessories.filter(
-      (cachedAccessory) => cachedAccessory.displayName !== accessory.displayName
+      (cachedAccessory) => cachedAccessory.displayName !== accessory.displayName,
     );
   },
 };

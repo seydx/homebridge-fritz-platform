@@ -11,6 +11,7 @@ class Accessory {
     this.api = api;
     this.accessory = accessory;
     this.HistoryService = HistoryService;
+    this.BatteryService = this.api.hap.Service.Battery || this.api.hap.Service.BatteryService;
 
     this.handler = Handler.configure(api, accessories, accessory.context.config.polling, meshMaster);
     this.getService();
@@ -28,28 +29,28 @@ class Accessory {
       service = this.accessory.addService(
         this.api.hap.Service.ContactSensor,
         this.accessory.displayName,
-        this.accessory.context.config.subtype
+        this.accessory.context.config.subtype,
       );
     }
 
     if (this.accessory.context.config.battery) {
-      let batteryService = this.accessory.getService(this.api.hap.Service.BatteryService);
+      let batteryService = this.accessory.getService(this.BatteryService);
 
       if (!batteryService) {
         logger.info(
           'Adding Battery service',
-          `${this.accessory.displayName} (${this.accessory.context.config.subtype})`
+          `${this.accessory.displayName} (${this.accessory.context.config.subtype})`,
         );
-        batteryService = this.accessory.addService(this.api.hap.Service.BatteryService);
+        batteryService = this.accessory.addService(this.BatteryService);
       }
 
       batteryService.setCharacteristic(
         this.api.hap.Characteristic.ChargingState,
-        this.api.hap.Characteristic.ChargingState.NOT_CHARGEABLE
+        this.api.hap.Characteristic.ChargingState.NOT_CHARGEABLE,
       );
     } else {
-      if (this.accessory.getService(this.api.hap.Service.BatteryService)) {
-        this.accessory.removeService(this.accessory.getService(this.api.hap.Service.BatteryService));
+      if (this.accessory.getService(this.BatteryService)) {
+        this.accessory.removeService(this.accessory.getService(this.BatteryService));
       }
     }
 
@@ -111,9 +112,12 @@ class Accessory {
       status: state ? 1 : 0,
     });
 
-    setTimeout(() => {
-      this.refreshHistory(service);
-    }, 10 * 60 * 1000);
+    setTimeout(
+      () => {
+        this.refreshHistory(service);
+      },
+      10 * 60 * 1000,
+    );
   }
 }
 
